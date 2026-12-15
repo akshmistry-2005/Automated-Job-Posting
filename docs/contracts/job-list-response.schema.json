@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PublicJobListResponse",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["items", "page", "pageSize", "total", "totalPages", "filters"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["jobId", "title", "designation", "department", "location", "yearsOfExperience", "vacancies", "postedDate", "skills", "summary"],
+        "properties": {
+          "jobId": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "designation": { "type": "string", "minLength": 1 },
+          "department": { "type": "string", "minLength": 1 },
+          "location": { "type": "string", "minLength": 1 },
+          "yearsOfExperience": { "type": "string", "minLength": 1 },
+          "vacancies": { "type": "integer", "minimum": 1 },
+          "postedDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+          "skills": { "type": "array", "items": { "type": "string" } },
+          "summary": { "type": "string", "maxLength": 200 }
+        }
+      }
+    },
+    "page": { "type": "integer", "minimum": 1 },
+    "pageSize": { "type": "integer", "minimum": 1, "maximum": 50 },
+    "total": { "type": "integer", "minimum": 0 },
+    "totalPages": { "type": "integer", "minimum": 0 },
+    "filters": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["departments", "locations"],
+      "properties": {
+        "departments": { "type": "array", "items": { "type": "string" } },
+        "locations": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

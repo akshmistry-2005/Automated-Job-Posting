@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PublicApplyResult",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["applicationReference", "message"],
+  "properties": {
+    "applicationReference": {
+      "type": "string",
+      "pattern": "^APP-\\d{4}-\\d{4,}$"
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

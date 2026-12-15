@@ -1,0 +1,29 @@
+# .NET
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+TestResults/
+coverage/
+
+# Environment & Secrets (D16.6: Keep secrets out of source control)
+.env
+.env.local
+appsettings.Local.json
+appsettings.*.Local.json
+storage/
+
+# Node / Angular
+node_modules/
+dist/
+.angular/
+
+# Playwright / Test artifacts
+playwright-report/
+test-results/
+
+# OS
+.DS_Store
+Thumbs.db
